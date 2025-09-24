@@ -1,0 +1,65 @@
+<% layout('layouts/boilerplates') %>
+
+<div class="row mt-3"></div>
+<div class="col-8 offset-md-2">
+
+
+    <h3>Edit your Listing</h3>
+    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT">
+
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input name="listing[title]" value="<%= listing.title %>" type="text" class="form-control" required/>
+      </div>
+      <div class="valid-feedback">
+        Looks good title!
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea name="listing[description]" class="form-control">
+          <%= listing.description %>
+        </textarea>
+      </div>
+      <div class="valid-feedback">
+        Looks good description!
+      </div>
+
+      <div class="mb-3">
+        <label for="image" class="form-label">Image URL</label>
+        <input name="listing[image]" value="<%= listing.image %>" type="text" class="form-control" required/>
+      </div>
+      <div class="valid-feedback">
+        Looks good image!
+
+      <div class="mb-3">
+        <label for="price" class="form-label">Price</label>
+        <input name="listing[price]" value="<%= listing.price %>" type="number" class="form-control" required/>
+      </div>
+      <div class="valid-feedback">
+        Looks good price!
+
+      <div class="mb-3">
+        <label for="country" class="form-label">Country</label>
+        <input name="listing[country]" value="<%= listing.country %>" type="text" class="form-control" />
+      </div>
+      <div class="valid-feedback">
+        Looks good country!
+      </div>
+
+      <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input name="listing[location]" value="<%= listing.location %>" type="text" class="form-control" />
+      </div>
+      <div class="valid-feedback">
+        Looks good location!
+      </div>
+
+      <div class="mb-3">
+        <button class="btn btn-dark edit-btn mt-3">Edit</button>
+      </div>
+    </form>
+
+    </div>
+  </div>
+  <script src="/js/script.js"></script>

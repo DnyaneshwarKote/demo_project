@@ -1,0 +1,33 @@
+<% layout('layouts/boilerplates') %>
+<div class="row">
+  <div class="col-md-8 offset-md-2">
+
+    <h3>Listing Details :</h3>
+
+    <div class="card col-6">
+      <img src="<%= listing.image %>" class="card-img-top show-img" alt="listing_image">
+      <div class="card-body">
+      <h5 class="card-title"><b>Title:</b> <%= listing.title %></h5>
+      <p class="card-text"><b>Description:</b> <%= listing.description %></p>
+    </div>
+
+    <ul>
+      <li><b>Title:</b> <%= listing.title %></li>
+      <li><b>Description:</b> <%= listing.description %></li>
+      <li>&#8377; <%= listing.price.toLocaleString("en-IN") %></li>
+      <li><b>Location:</b> <%= listing.location %></li>
+      <li><b>Country:</b> <%= listing.country %></li>
+    </ul>
+    <br />
+    <br />
+
+    <div class="btns">
+    <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark ">Edit</a>
+
+
+    <form method="POST" action="/listings/<%=listing._id%>?_method=DELETE">
+      <button class="btn btn-dark">Delete</button>
+    </form>
+    </div>
+  </div>
+</div>
